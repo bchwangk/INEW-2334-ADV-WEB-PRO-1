@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="toasts" aria-live="polite"></div>
+
+
+  <main id="auth-view" class="auth-wrap">
+    <section class="auth-card">
+      <h1>Task Tracker</h1>
+      <p class="muted">Sign in to manage your projects and tasks.</p>
+
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="tab active" role="tab" aria-selected="true" type="button">Log in</button>
+        <button id="tab-register" class="tab" role="tab" aria-selected="false" type="button">Register</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <label>Username
+          <input name="username" type="text" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+
+      <form id="register-form" hidden novalidate>
+        <label>Username
+          <input name="username" type="text" autocomplete="username" required>
+          <small class="muted">3-30 characters: letters, numbers, . _ -</small>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="new-password" required>
+          <small class="muted">At least 8 characters</small>
+        </label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="dashboard-view" hidden>
+    <header class="topbar">
+      <div class="brand">Task Tracker</div>
+      <div class="user-box">
+        <span id="user-name" class="user-name"></span>
+        <span id="user-role" class="badge"></span>
+        <button id="logout-btn" class="btn ghost" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <details id="admin-panel" class="panel" hidden>
+        <summary>Admin overview</summary>
+        <div id="admin-stats" class="stats"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Projects</th></tr></thead>
+            <tbody id="admin-users"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <section class="panel">
+        <h2>New project</h2>
+        <form id="project-form" class="inline-form" novalidate>
+          <input name="name" type="text" placeholder="Project name" maxlength="100" required>
+          <input name="description" type="text" placeholder="Description (optional)" maxlength="500">
+          <button class="btn primary" type="submit">Add project</button>
+        </form>
+      </section>
+
+      <p id="loading" class="muted center">Loading your projects...</p>
+      <p id="empty" class="muted center" hidden>No projects yet. Create your first one above.</p>
+      <section id="projects" class="grid"></section>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form id="dialog-form" method="dialog" novalidate>
+      <h3 id="dialog-title"></h3>
+      <p id="dialog-message" class="muted" hidden></p>
+      <div id="dialog-fields"></div>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" class="btn ghost" type="button">Cancel</button>
+        <button id="dialog-submit" class="btn primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

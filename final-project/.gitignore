@@ -1,0 +1,6 @@
+.venv/
+__pycachce__/
+*.pyc
+backend/instance/
+*.db
+.env
